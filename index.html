@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yogi Mugni Santoso | Network Engineer & Cyber Security Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- AOS (Animate on Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle dot grid pattern */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(100, 116, 139, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    
+    /* Smooth background & color transitions */
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Typewriter blinking cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      vertical-align: middle;
+      background-color: #10b981;
+      animation: blink 0.8s infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Theme Init Script (Default to Light Mode or Saved User Preference) -->
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches && localStorage.getItem('theme') !== 'light')) {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col bg-dot-pattern selection:bg-emerald-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- INTERACTIVE CANVAS NETWORK NODES (ANIMASI LATAR BELAKANG) -->
+  <canvas id="networkCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- CONTENT WRAPPER -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        <!-- Logo / Brand -->
+        <a href="#home" class="flex items-center space-x-2 font-mono text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider text-sm sm:text-base group">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i data-lucide="shield" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+          <span>yogimsantoso<span class="text-emerald-500 animate-pulse">_</span></span>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Tentang</a>
+          <a href="#capstone" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition flex items-center gap-1">
+            <span>Riset Skripsi</span>
+            <span class="px-1.5 py-0.5 text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded font-bold">Live Demo</span>
+          </a>
+          <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Keahlian</a>
+          <a href="#certs" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sertifikasi</a>
+          <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Pengalaman</a>
+          <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Kontak</a>
+        </div>
+
+        <!-- Right Controls: Status & Theme Switcher Button -->
+        <div class="flex items-center space-x-3">
+          
+          <!-- Live Status Pill -->
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>Ready for Network Roles</span>
+          </span>
+
+          <!-- Theme Toggle Button -->
+          <button id="themeToggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-all shadow-sm active:scale-95" title="Ubah Mode Gelap / Terang">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Text & Intro Column -->
+        <div class="lg:col-span-7 space-y-6" data-aos="fade-right" data-aos-duration="800">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>FRESH GRADUATE • NETWORK & CYBER SECURITY</span>
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-cyan-400">Yogi Mugni Santoso</span>
+            <br>
+            <span class="text-2xl sm:text-3xl lg:text-4xl font-mono font-medium text-slate-700 dark:text-slate-300 block mt-2">
+              <span id="typewriterText"></span><span class="typewriter-cursor"></span>
+            </span>
+          </h1>
+
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Lulusan S1 Teknik Informatika (Konsentrasi Jaringan & Keamanan Siber, IPK 3.68) Universitas Widyatama. Memiliki fondasi kuat dalam protokol jaringan, pemecahan masalah (troubleshooting), serta analisis deteksi ancaman dengan pelatihan resmi Cisco Networking Academy.
+          </p>
+
+          <!-- Badges Mini -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-500"></i> Cimahi, Jawa Barat
+            </span>
+            <span class="flex items-center gap-1 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-teal-500"></i> Cisco NetAcad Alumnus
+            </span>
+            <span class="flex items-center gap-1 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-indigo-500"></i> IPK: 3.68
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="https://doh-exfiltration-detection.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-semibold text-sm transition-all shadow-md shadow-emerald-500/20 hover:-translate-y-0.5 active:scale-95">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Buka Demo Riset Skripsi (Streamlit)</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all shadow-sm hover:-translate-y-0.5">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Hubungi Saya</span>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="pt-2 flex items-center gap-4 text-slate-600 dark:text-slate-400 text-sm font-medium">
+            <a href="https://github.com/YogiMSantoso" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>github.com/YogiMSantoso</span>
+            </a>
+            <span class="text-slate-300 dark:text-slate-700">•</span>
+            <a href="https://linkedin.com/in/yogimugnisantoso" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="text-slate-300 dark:text-slate-700">•</span>
+            <a href="tel:+6282261964332" class="flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>+62 822-6196-4332</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- FUN INTERACTIVE TERMINAL WIDGET (WITH 3D TILT EFFECT) -->
+        <div class="lg:col-span-5" data-aos="fade-left" data-aos-duration="800">
+          <div class="tilt-card rounded-2xl bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden transition-all" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+            
+            <!-- Terminal Header -->
+            <div class="bg-slate-100/90 dark:bg-slate-900/90 px-4 py-3 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 text-xs font-mono">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+              </div>
+              <span class="text-slate-500 dark:text-slate-400 font-medium">yogimsantoso@terminal ~</span>
+              <div class="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>online</span>
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons for Terminal -->
+            <div class="bg-slate-50 dark:bg-slate-900/50 px-3 py-2 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5 text-xs font-mono">
+              <span class="text-[11px] text-slate-400 dark:text-slate-500 py-0.5">Quick cmd:</span>
+              <button onclick="runCommand('whoami')" class="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-700 transition">whoami</button>
+              <button onclick="runCommand('skripsi')" class="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-slate-700 transition">skripsi</button>
+              <button onclick="runCommand('certs')" class="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-teal-700 dark:text-cyan-400 hover:bg-teal-50 dark:hover:bg-slate-700 transition">certs</button>
+              <button onclick="runCommand('skills')" class="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-700 transition">skills</button>
+              <button onclick="runCommand('clear')" class="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-500 hover:text-rose-500 transition">clear</button>
+            </div>
+
+            <!-- Terminal Output Body -->
+            <div id="terminalScreen" class="p-4 font-mono text-xs sm:text-sm space-y-2.5 h-64 overflow-y-auto leading-relaxed bg-white/70 dark:bg-slate-950/70 text-slate-800 dark:text-slate-200">
+              <div>
+                <p class="text-slate-400 text-[11px]">// Klik tombol di atas atau ketik perintah manual!</p>
+                <p><span class="text-emerald-600 dark:text-emerald-400 font-semibold">yogimsantoso@widyatama</span>:<span class="text-cyan-600 dark:text-cyan-400">~</span>$ whoami</p>
+                <p class="text-slate-600 dark:text-slate-300 pl-3">Nama: Yogi Mugni Santoso</p>
+                <p class="text-slate-600 dark:text-slate-300 pl-3">Role: Junior Network Engineer & CyberOps Associate</p>
+                <p class="text-slate-600 dark:text-slate-300 pl-3">Status: Fresh Graduate (Siap Belajar & Berkontribusi)</p>
+              </div>
+            </div>
+
+            <!-- Terminal Interactive Input -->
+            <form id="terminalForm" class="p-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+              <span class="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-sm">$</span>
+              <input type="text" id="terminalInput" placeholder="Ketik help, skripsi, certs, skills..." class="w-full bg-transparent font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none placeholder:text-slate-400">
+              <button type="submit" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-mono font-semibold transition active:scale-95">
+                Run
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURED SKRIPSI / CAPSTONE SHOWCASE (GOLD FEATURE) -->
+    <section id="capstone" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full" data-aos="fade-up" data-aos-duration="800">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 border border-emerald-500/30 p-7 sm:p-10 text-white shadow-2xl relative overflow-hidden">
+        
+        <!-- Glowing background orb -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-6">
+          
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              🎓 PROYEK TEKNIS SKRIPSI UNGGULAN
+            </span>
+            <span class="text-xs font-mono text-slate-400">Teknologi: Python • Scikit-Learn • Streamlit Cloud • Flow Metadata</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <div class="lg:col-span-8 space-y-4">
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                Sistem Deteksi Eksfiltrasi Data DoH Berbasis Machine Learning
+              </h2>
+              
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Mengembangkan sistem deteksi intrusi untuk mendeteksi eksfiltrasi data dan <strong class="text-white">Command & Control (C2) tunneling</strong> pada protokol terenkripsi <strong class="text-emerald-400">DNS-over-HTTPS (DoH)</strong> dengan memanfaatkan metadata flow non-payload terhadap lebih dari <strong class="text-white">490.000+ data flow</strong>.
+              </p>
+
+              <!-- Metrics Stats Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <p class="text-2xl font-extrabold text-emerald-400 font-mono">99.98%</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Akurasi Random Forest</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <p class="text-2xl font-extrabold text-cyan-400 font-mono">0.004%</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5">False Positive Rate</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <p class="text-2xl font-extrabold text-amber-400 font-mono">490K+</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Data Flow Dianalisis</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <p class="text-2xl font-extrabold text-purple-400 font-mono">DoH</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Encrypted Protocol Audit</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Live CTA Card -->
+            <div class="lg:col-span-4 flex flex-col justify-center space-y-3 p-6 rounded-2xl bg-white/5 border border-emerald-500/30 backdrop-blur-md">
+              <div class="flex items-center space-x-2 text-xs font-mono text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Live Interactive Web App</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Coba Dasbor Simulasi Live</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Aplikasi web interaktif untuk simulasi dan evaluasi model klasifikasi DoH secara real-time.
+              </p>
+              
+              <a href="https://doh-exfiltration-detection.streamlit.app/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg active:scale-95">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Buka doh-exfiltration-detection</span>
+              </a>
+
+              <a href="https://github.com/sskntlmns" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono transition">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>Lihat Repository di GitHub</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE MINI LAB INTERACTIVE SIMULATOR -->
+    <section id="interactive-lab" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full" data-aos="fade-up" data-aos-duration="800">
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-cyan-500/10 dark:from-emerald-950/40 dark:via-slate-900 dark:to-cyan-950/40 border border-emerald-500/20 dark:border-emerald-500/30 p-6 sm:p-8 relative overflow-hidden backdrop-blur-sm shadow-sm">
+        
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider mb-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Interactive Showcase</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Simulasi Live Port & Network Audit</h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm mt-2">
+            Klik tombol di bawah untuk melihat demonstrasi simulasi audit jaringan dan verifikasi sistem keamanan secara interaktif!
+          </p>
+
+          <!-- Trigger Button -->
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button id="startScanBtn" onclick="runSimulatedScan()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-semibold text-sm transition-all shadow-md flex items-center gap-2 active:scale-95">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+              <span>Mulai Scan Simulasi</span>
+            </button>
+            <span id="scanStatusText" class="text-xs font-mono text-slate-500 dark:text-slate-400">Status: Siap dijalankan</span>
+          </div>
+        </div>
+
+        <!-- Live Scan Output Box -->
+        <div id="scanConsole" class="mt-6 rounded-xl bg-white/95 dark:bg-slate-950/95 border border-slate-200 dark:border-slate-800 p-4 font-mono text-xs space-y-1.5 shadow-inner hidden">
+          <!-- Javascript will inject log lines here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+      <div class="space-y-3" data-aos="fade-up">
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span>Tentang Saya</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Profil & Kapabilitas Teknis</h2>
+        <p class="text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed text-sm sm:text-base">
+          Saya merupakan lulusan Teknik Informatika dari Universitas Widyatama dengan konsentrasi pada Jaringan Komputer dan Keamanan Siber (IPK 3.68). Memiliki pemahaman dalam konfigurasi perangkat, analisis packet Wireshark, pemecahan masalah (troubleshooting) LAN/Wi-Fi, serta penerapan model machine learning untuk deteksi ancaman terenkripsi.
+        </p>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        
+        <div class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="6" data-tilt-speed="400">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Network Engineering</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Fondasi kuat TCP/IP, IP Subnetting, Troubleshooting LAN & Wi-Fi, konfigurasi Router & Access Point, serta simulasi topologi Cisco Packet Tracer.
+          </p>
+        </div>
+
+        <div class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-teal-500/40 transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="6" data-tilt-speed="400">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">CyberOps & Threat Detection</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Sertifikasi resmi Cisco CyberOps & Ethical Hacker. Mampu menganalisis traffic capture dengan Wireshark, mendeteksi C2 tunneling, dan mitigasi ancaman siber.
+          </p>
+        </div>
+
+        <div class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-500/40 transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="6" data-tilt-speed="400">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+            <i data-lucide="terminal" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Scripting & Web Dashboard</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Pengembangan tools dan otomasi berbasis Python & Streamlit. Berpengalaman dalam pengelolaan data, eksekusi otomasi, serta administrasi sistem Linux (Ubuntu).
+          </p>
+        </div>
+
+      </div>
+
+      <!-- PERSONAL PHILOSOPHY & MOTTO CARD (BIJAK & ELEGAN) -->
+      <div class="mt-8 p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-sm relative overflow-hidden" data-aos="fade-up">
+        <div class="absolute -right-6 -bottom-6 w-32 h-32 text-emerald-500/5 dark:text-emerald-400/5 pointer-events-none">
+          <i data-lucide="quote" class="w-full h-full"></i>
+        </div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+
+          <div class="space-y-1.5 flex-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Prinsip & Filosofi Kerja
+            </span>
+            <blockquote class="text-slate-700 dark:text-slate-200 text-sm sm:text-base italic leading-relaxed font-sans">
+              "Infrastruktur jaringan yang andal bekerja dalam senyap, namun ketangguhannya terbukti saat ancaman datang. Bagi saya, keamanan bukanlah sekadar alat, melainkan proses berkelanjutan untuk selalu <span class="text-emerald-600 dark:text-emerald-400 font-medium not-italic">belajar, memverifikasi, dan melindungi</span> setiap aliran data."
+            </blockquote>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 pt-1">
+              — Yogi Mugni Santoso
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION (RESMI CISCO) -->
+    <section id="certs" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+      <div class="space-y-3 mb-8" data-aos="fade-up">
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>Official Credentials</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Sertifikat Modul Cisco Networking Academy</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Cert 1 -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <div>
+            <div class="p-3 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl w-fit mb-3">
+              <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base">CyberOps Associate</h4>
+            <p class="text-xs text-slate-500 mt-1">Cisco Networking Academy</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Operasional SOC, pemantauan insiden keamanan, dan analisis forensik jaringan.</p>
+          </div>
+          <span class="inline-block mt-4 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-500/30 w-fit">Course Completion • NetAcad</span>
+        </div>
+
+        <!-- Cert 2 -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <div>
+            <div class="p-3 bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-cyan-400 rounded-xl w-fit mb-3">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base">CCNA: Introduction to Networks</h4>
+            <p class="text-xs text-slate-500 mt-1">Cisco Networking Academy</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Arsitektur jaringan, model OSI & TCP/IP, IP addressing, dan konfigurasi dasar router/switch.</p>
+          </div>
+          <span class="inline-block mt-4 text-[11px] font-mono text-teal-700 dark:text-cyan-400 bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 rounded-full border border-teal-200 dark:border-cyan-500/30 w-fit">Course Completion • NetAcad</span>
+        </div>
+
+        <!-- Cert 3 -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <div>
+            <div class="p-3 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl w-fit mb-3">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base">CCNA: Enterprise Networking (ENSA)</h4>
+            <p class="text-xs text-slate-500 mt-1">Cisco Networking Academy</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Security, & Automation (ENSA): OSPF, ACL, NAT, VPN, dan automasi jaringan enterprise.</p>
+          </div>
+          <span class="inline-block mt-4 text-[11px] font-mono text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-500/30 w-fit">Course Completion • NetAcad</span>
+        </div>
+
+        <!-- Cert 4 -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between" data-aos="fade-up" data-aos-delay="400" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <div>
+            <div class="p-3 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl w-fit mb-3">
+              <i data-lucide="skull" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base">Ethical Hacker</h4>
+            <p class="text-xs text-slate-500 mt-1">Cisco Networking Academy</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Metodologi pengujian penetrasi, identifikasi celah kerentanan, dan strategi pertahanan sistem.</p>
+          </div>
+          <span class="inline-block mt-4 text-[11px] font-mono text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-500/30 w-fit">Course Completion • NetAcad</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Skills Section -->
+    <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8" data-aos="fade-up">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            <span>Tech Stack</span>
+          </div>
+          <h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">Keterampilan & Perangkat Kerja</h2>
+        </div>
+
+        <!-- Filter -->
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+          <button onclick="filterSkills('all')" class="skill-tab active px-3 py-1.5 rounded-lg bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold transition shadow-sm" data-cat="all">Semua</button>
+          <button onclick="filterSkills('network')" class="skill-tab px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" data-cat="network">Jaringan</button>
+          <button onclick="filterSkills('security')" class="skill-tab px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" data-cat="security">Keamanan & Audit</button>
+          <button onclick="filterSkills('software')" class="skill-tab px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" data-cat="software">Sistem & Software</button>
+        </div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skillsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        
+        <!-- Network -->
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="network" data-aos="fade-up">
+          <i data-lucide="server" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Dasar TCP/IP & Subnetting</h4>
+            <p class="text-[11px] text-slate-500">VLSM, CIDR, IP Addressing</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="network" data-aos="fade-up" data-aos-delay="50">
+          <i data-lucide="wrench" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Troubleshooting LAN / Wi-Fi</h4>
+            <p class="text-[11px] text-slate-500">Problem Solving & Cable</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="network" data-aos="fade-up" data-aos-delay="100">
+          <i data-lucide="router" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Router & Access Point</h4>
+            <p class="text-[11px] text-slate-500">Konfigurasi Perangkat</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="network" data-aos="fade-up" data-aos-delay="150">
+          <i data-lucide="layers" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Cisco Packet Tracer</h4>
+            <p class="text-[11px] text-slate-500">Topologi & Routing Simulasi</p>
+          </div>
+        </div>
+
+        <!-- Security -->
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="security" data-aos="fade-up">
+          <i data-lucide="radio" class="w-5 h-5 text-teal-600 dark:text-cyan-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Wireshark</h4>
+            <p class="text-[11px] text-slate-500">Packet Traffic Inspection</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="security" data-aos="fade-up" data-aos-delay="50">
+          <i data-lucide="shield" class="w-5 h-5 text-teal-600 dark:text-cyan-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">C2 Tunneling Detection</h4>
+            <p class="text-[11px] text-slate-500">DoH Exfiltration Analysis</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="security" data-aos="fade-up" data-aos-delay="100">
+          <i data-lucide="file-search" class="w-5 h-5 text-teal-600 dark:text-cyan-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Flow Metadata Analysis</h4>
+            <p class="text-[11px] text-slate-500">Non-Payload Threat Audit</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="security" data-aos="fade-up" data-aos-delay="150">
+          <i data-lucide="crosshair" class="w-5 h-5 text-teal-600 dark:text-cyan-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Threat Mitigation</h4>
+            <p class="text-[11px] text-slate-500">Cisco CyberOps Standard</p>
+          </div>
+        </div>
+
+        <!-- Software -->
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="software" data-aos="fade-up">
+          <i data-lucide="terminal" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Python Dasar & ML</h4>
+            <p class="text-[11px] text-slate-500">Scikit-Learn, Random Forest</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="software" data-aos="fade-up" data-aos-delay="50">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Streamlit Cloud</h4>
+            <p class="text-[11px] text-slate-500">Web App & Dasbor Monitoring</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="software" data-aos="fade-up" data-aos-delay="100">
+          <i data-lucide="hard-drive" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Linux (Ubuntu) & Windows</h4>
+            <p class="text-[11px] text-slate-500">Operating Systems & CLI</p>
+          </div>
+        </div>
+
+        <div class="skill-item p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-3 transition-all hover:-translate-y-0.5" data-category="software" data-aos="fade-up" data-aos-delay="150">
+          <i data-lucide="git-branch" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Git / GitHub & Excel</h4>
+            <p class="text-[11px] text-slate-500">Version Control & Spreadsheet</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PENDIDIKAN & PENGALAMAN KERJA -->
+    <section id="experience" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Pendidikan -->
+        <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>Pendidikan Formal</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Akademik</h2>
+
+          <div class="p-6 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-emerald-600 dark:text-emerald-400">
+              <span>2022 - 2026</span>
+              <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/60 rounded border border-emerald-200 dark:border-emerald-500/30">IPK: 3.68</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Universitas Widyatama</h3>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">S1 Teknik Informatika</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Konsentrasi: Jaringan Komputer & Keamanan Siber</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+              Fokus pada perancangan arsitektur jaringan, packet analysis, evaluasi sistem keamanan data, serta implementasi machine learning pada deteksi ancaman DoH.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pengalaman Kerja -->
+        <div class="lg:col-span-7 space-y-6" data-aos="fade-left">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Pengalaman Operasional</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Riwayat Kerja & Manajemen</h2>
+
+          <div class="space-y-4">
+            
+            <!-- Job 1 -->
+            <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+              <div class="flex flex-wrap items-center justify-between text-xs font-mono text-slate-500">
+                <span class="font-bold text-emerald-600 dark:text-emerald-400">Penyedia Layanan Administrasi Digital & Lepas</span>
+                <span>Jan 2026 - Sekarang</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Memberikan layanan pengelolaan data spreadsheet, dukungan administrasi teknis, dan eksekusi transaksi tiket online berskala tinggi dengan strategi otomatisasi cepat.
+              </p>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+              <div class="flex flex-wrap items-center justify-between text-xs font-mono text-slate-500">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Admin Marketplace & CS • CV Nomnom Indonesia</span>
+                <span>Sep - Nov 2025</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Menangani pemrosesan pesanan lintas marketplace, kontrol kualitas pengemasan, dan membantu rekonsiliasi stok opname secara terstruktur.
+              </p>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+              <div class="flex flex-wrap items-center justify-between text-xs font-mono text-slate-500">
+                <span class="font-bold text-slate-800 dark:text-slate-200">CS & Admin Order • Nur Jaya Motor</span>
+                <span>Jan 2024 - Agu 2025</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Mengelola pencatatan stok suku cadang, akurasi pembukuan bengkel dan transaksi kasir harian, serta berkoordinasi langsung dengan pemasok untuk ketersediaan barang.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center w-full" data-aos="fade-up">
+      <div class="p-8 sm:p-12 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-xl space-y-5">
+        
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Let's Connect</span>
+        </div>
+        
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Mari Berdiskusi & Berkolaborasi</h2>
+        
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
+          Saya siap berkontribusi optimal dalam operasional Network Engineering, infrastruktur IT, dan analisis keamanan siber. Silakan hubungi saya melalui kanal di bawah ini.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="copyEmailBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-slate-700 dark:text-slate-200 font-mono text-sm transition shadow-sm active:scale-95">
+            <i data-lucide="copy" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            <span id="emailText">yogimugnisantoso@gmail.com</span>
+          </button>
+
+          <a href="https://linkedin.com/in/yogimugnisantoso" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-semibold text-sm transition shadow-md shadow-emerald-500/20 active:scale-95">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            <span>LinkedIn Profile</span>
+          </a>
+
+          <a href="https://wa.me/6282261964332" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition hover:border-emerald-500">
+            <i data-lucide="phone" class="w-4 h-4 text-emerald-500"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Copy Toast Notification -->
+        <p id="copyToast" class="text-xs font-mono text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity duration-300 font-medium">
+          ✓ Alamat email (yogimugnisantoso@gmail.com) berhasil disalin!
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-sm py-8 px-4 text-center text-xs font-mono text-slate-500">
+      <p>© 2026 Yogi Mugni Santoso • Network Engineer • Hosted on Vercel</p>
+    </footer>
+
+    <!-- LIVE NETWORK PING & TELEMETRY WIDGET (REAL TELEMETRY) -->
+    <div id="networkTelemetryWidget" class="fixed bottom-5 right-5 z-40 hidden sm:block">
+      <div class="relative group">
+        
+        <!-- Floating Status Button -->
+        <div class="cursor-pointer px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300 shadow-lg hover:shadow-xl hover:border-emerald-500/50 transition-all flex items-center gap-2.5 hover:-translate-y-0.5">
+          <span class="relative flex h-2 w-2">
+            <span id="pingBeacon" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="pingDot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-slate-600 dark:text-slate-400 font-medium">Anycast Edge</span>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <span id="livePingVal" class="text-emerald-600 dark:text-emerald-400 font-bold">Measuring...</span>
+          <i data-lucide="activity" class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 transition-colors"></i>
+        </div>
+
+        <!-- Telemetry Popover on Hover -->
+        <div class="absolute bottom-11 right-0 w-64 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 space-y-2.5 text-xs font-mono">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+            <span class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-xs">
+              <i data-lucide="wifi" class="w-3.5 h-3.5 text-emerald-500"></i>
+              <span>Real Telemetry (Live)</span>
+            </span>
+            <span id="statusBadge" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">ONLINE</span>
+          </div>
+
+          <div class="space-y-1.5 text-slate-600 dark:text-slate-300 text-[11px]">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Target Node:</span>
+              <span class="font-medium text-slate-800 dark:text-slate-200">Anycast Edge Gateway</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Round-Trip Time:</span>
+              <span id="modalPing" class="text-emerald-600 dark:text-emerald-400 font-bold">Measuring...</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Status Jaringan:</span>
+              <span id="networkHealth" class="text-emerald-500 font-semibold">Optimal</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Metode Pengujian:</span>
+              <span class="text-cyan-600 dark:text-cyan-400 font-medium">Performance RTT fetch</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">DNS Security:</span>
+              <span class="text-indigo-600 dark:text-indigo-400 font-semibold">DoH Protected ✓</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts Section -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <script>
+    // Initialize Lucide Icons & AOS
+    lucide.createIcons();
+    AOS.init({
+      duration: 750,
+      once: true,
+      easing: 'ease-out-cubic',
+      offset: 40
+    });
+
+    // 1. CANVAS INTERACTIVE NETWORK NODES ANIMATION
+    const canvas = document.getElementById('networkCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const particleCount = window.innerWidth < 768 ? 35 : 65;
+    const maxDistance = 120;
+    const mouse = { x: null, y: null, radius: 140 };
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseout', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.radius = Math.random() * 2 + 1.5;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx = -this.vx;
+        if (this.y < 0 || this.y > height) this.vy = -this.vy;
+      }
+      draw(isDark) {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? 'rgba(52, 211, 153, 0.45)' : 'rgba(16, 185, 129, 0.35)';
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains('dark');
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw(isDark);
+
+        // Connect to mouse
+        if (mouse.x !== null) {
+          const dxMouse = mouse.x - particles[i].x;
+          const dyMouse = mouse.y - particles[i].y;
+          const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+          if (distMouse < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            const alpha = (1 - distMouse / mouse.radius) * 0.25;
+            ctx.strokeStyle = isDark ? `rgba(6, 182, 212, ${alpha})` : `rgba(5, 150, 105, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        // Connect to adjacent particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDistance) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            const alpha = (1 - dist / maxDistance) * 0.15;
+            ctx.strokeStyle = isDark ? `rgba(16, 185, 129, ${alpha})` : `rgba(16, 185, 129, ${alpha * 0.8})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+    animateNetwork();
+
+    // 2. TYPEWRITER EFFECT IN HERO
+    const roles = [
+      "Junior Network Engineer",
+      "Network & Security Enthusiast",
+      "Cisco NetAcad Alumnus",
+      "Fresh Graduate • Univ Widyatama"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterElement = document.getElementById('typewriterText');
+
+    function typeWriter() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        typewriterElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 40 : 90;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 500;
+      }
+
+      setTimeout(typeWriter, speed);
+    }
+    typeWriter();
+
+    // 3. THEME SWITCHER
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      lucide.createIcons();
+    });
+
+    // 4. INTERACTIVE TERMINAL LOGIC
+    const terminalScreen = document.getElementById('terminalScreen');
+    const terminalForm = document.getElementById('terminalForm');
+    const terminalInput = document.getElementById('terminalInput');
+
+    const commands = {
+      whoami: "Yogi Mugni Santoso | S1 Teknik Informatika (Jaringan & Keamanan Siber), Univ Widyatama (IPK: 3.68)\nRole: Junior Network Engineer & CyberOps Associate\nDomisili: Cimahi, Jawa Barat\nStatus: Fresh Graduate (Siap Belajar & Berkontribusi Optimal)",
+      skripsi: "🎓 Riset: Sistem Deteksi Eksfiltrasi Data DoH Berbasis Machine Learning\n• Dataset: 490.000+ data flow DNS-over-HTTPS\n• Algoritma: Random Forest (Akurasi 99.98%, False Positive 0.004%)\n• Live Demo: https://doh-exfiltration-detection.streamlit.app/",
+      certs: "Sertifikat Modul Cisco Networking Academy (NetAcad):\n1. CyberOps Associate (NetAcad Course Completion)\n2. CCNA: Introduction to Networks (NetAcad Course Completion)\n3. CCNA: Enterprise Networking, Security, & Automation - ENSA (NetAcad)\n4. Ethical Hacker (NetAcad Course Completion)",
+      skills: "• Jaringan: TCP/IP, Subnetting, Troubleshooting LAN/Wi-Fi, Router & AP, Cisco Packet Tracer\n• Keamanan: Wireshark, C2 Tunneling, Flow Metadata, Incident Mitigation\n• Software: Python, Scikit-Learn, Streamlit Cloud, Linux Ubuntu, Git/GitHub",
+      help: "Perintah yang tersedia:\n- whoami  : Biodata & latar belakang\n- skripsi : Detail riset DoH & link Streamlit\n- certs   : 4 Sertifikasi resmi Cisco\n- skills  : Daftar keahlian teknis\n- clear   : Bersihkan layar terminal",
+    };
+
+    function appendTerminal(cmdText, outputText) {
+      const block = document.createElement('div');
+      block.className = "mt-2";
+      block.innerHTML = `
+        <p><span class="text-emerald-600 dark:text-emerald-400 font-semibold">yogimsantoso@terminal</span>:<span class="text-cyan-600 dark:text-cyan-400">~</span>$ ${cmdText}</p>
+        <p class="text-slate-600 dark:text-slate-300 pl-3 whitespace-pre-line mt-0.5">${outputText}</p>
+      `;
+      terminalScreen.appendChild(block);
+      terminalScreen.scrollTop = terminalScreen.scrollHeight;
+    }
+
+    function runCommand(cmd) {
+      const lower = cmd.trim().toLowerCase();
+      if (lower === 'clear') {
+        terminalScreen.innerHTML = `<p class="text-slate-400 text-[11px]">// Layar dibersihkan. Ketik 'help' untuk daftar perintah.</p>`;
+        return;
+      }
+      if (commands[lower]) {
+        appendTerminal(cmd, commands[lower]);
+      } else {
+        appendTerminal(cmd, `bash: command not found: ${cmd}. Ketik 'help' untuk melihat perintah yang tersedia.`);
+      }
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = terminalInput.value.trim();
+      if (val) {
+        runCommand(val);
+        terminalInput.value = '';
+      }
+    });
+
+    // 5. INTERACTIVE MINI LAB SCANNER
+    let isScanning = false;
+    function runSimulatedScan() {
+      if (isScanning) return;
+      isScanning = true;
+
+      const consoleBox = document.getElementById('scanConsole');
+      const statusText = document.getElementById('scanStatusText');
+      const startBtn = document.getElementById('startScanBtn');
+
+      consoleBox.classList.remove('hidden');
+      consoleBox.innerHTML = '';
+      statusText.innerText = "Status: Mengaudit alur protokol DoH & jaringan...";
+      startBtn.disabled = true;
+      startBtn.classList.add('opacity-50');
+
+      const logs = [
+        { text: "[INIT] Inisialisasi Wireshark Packet Capture pada interface eth0...", delay: 400, color: "text-slate-500" },
+        { text: "[DNS-INSPECT] Mendeteksi traffic DNS standar vs DNS-over-HTTPS (Port 443)...", delay: 900, color: "text-cyan-600 dark:text-cyan-400" },
+        { text: "[FLOW-ANALYSIS] Mengekstraksi non-payload flow metadata (Packet length, Inter-arrival time)...", delay: 1500, color: "text-slate-500" },
+        { text: "[MODEL] Menjalankan klasifikasi Random Forest Model (Yogi's Capstone)...", delay: 2200, color: "text-indigo-600 dark:text-indigo-400" },
+        { text: "   --> Sample 1042: Normal HTTPS Browsing (Prob: 0.9998)", delay: 2800, color: "text-emerald-600 dark:text-emerald-400" },
+        { text: "   --> Sample 1043: C2 DNS Tunneling Anomaly DETECTED (Alert Level: High)", delay: 3500, color: "text-amber-600 dark:text-amber-400 font-semibold" },
+        { text: "[MITIGATION] Cisco CyberOps Rule triggered: Mengisolasi session & logging alert.", delay: 4200, color: "text-teal-600 dark:text-cyan-400" },
+        { text: "✓ [SUCCESS] Audit selesai: 1 potensi eksfiltrasi data berhasil dicegah dengan akurasi 99.98%!", delay: 4900, color: "text-emerald-600 dark:text-emerald-400 font-bold" },
+      ];
+
+      logs.forEach((item) => {
+        setTimeout(() => {
+          const line = document.createElement('p');
+          line.className = item.color;
+          line.innerText = item.text;
+          consoleBox.appendChild(line);
+        }, item.delay);
+      });
+
+      setTimeout(() => {
+        statusText.innerText = "Status: Selesai (Deteksi DoH Sukses)";
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-50');
+        isScanning = false;
+      }, 5200);
+    }
+
+    // 6. SKILL CATEGORY FILTER
+    function filterSkills(category) {
+      const tabs = document.querySelectorAll('.skill-tab');
+      tabs.forEach(tab => {
+        if (tab.getAttribute('data-cat') === category) {
+          tab.className = "skill-tab active px-3 py-1.5 rounded-lg bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold transition shadow-sm";
+        } else {
+          tab.className = "skill-tab px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition";
+        }
+      });
+
+      const items = document.querySelectorAll('.skill-item');
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+      AOS.refresh();
+    }
+
+    // 7. COPY EMAIL FUNCTION
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const emailText = document.getElementById('emailText').innerText;
+    const toast = document.getElementById('copyToast');
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailText).then(() => {
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2500);
+      });
+    });
+
+    // 8. REAL-TIME NETWORK PING MEASUREMENT (CORS-SAFE & FILE:// COMPATIBLE)
+    const pingDisplay = document.getElementById('livePingVal');
+    const modalPing = document.getElementById('modalPing');
+    const pingDot = document.getElementById('pingDot');
+    const pingBeacon = document.getElementById('pingBeacon');
+    const networkHealth = document.getElementById('networkHealth');
+    const statusBadge = document.getElementById('statusBadge');
+
+    function checkRealPing() {
+      const startTime = performance.now();
+      const pingTest = new Image();
+      let hasResponded = false;
+
+      // Timeout 4 detik jika koneksi benar-benar terputus
+      const timer = setTimeout(() => {
+        if (!hasResponded) {
+          hasResponded = true;
+          if (pingDisplay) pingDisplay.innerText = "Timeout";
+          if (modalPing) modalPing.innerText = "Request Timeout";
+          if (networkHealth) networkHealth.innerText = "Koneksi Terputus";
+          if (statusBadge) {
+            statusBadge.innerText = "OFFLINE";
+            statusBadge.className = "text-[10px] text-rose-500 font-bold bg-rose-50 dark:bg-rose-950/80 px-2 py-0.5 rounded border border-rose-500/30";
+          }
+        }
+      }, 4000);
+
+      // Triggered ketika paket bolak-balik dari edge server selesai (baik success maupun error status)
+      pingTest.onload = pingTest.onerror = () => {
+        if (hasResponded) return;
+        hasResponded = true;
+        clearTimeout(timer);
+
+        const rtt = Math.round(performance.now() - startTime);
+
+        if (pingDisplay) pingDisplay.innerText = `${rtt}ms`;
+        if (modalPing) modalPing.innerText = `${rtt} ms (Real RTT)`;
+
+        // Visual health indicator berdasarkan latensi riil
+        if (rtt < 60) {
+          if (networkHealth) networkHealth.innerText = "Sangat Cepat & Stabil";
+          if (networkHealth) networkHealth.className = "text-emerald-500 font-semibold";
+          if (pingDot) pingDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+          if (pingBeacon) pingBeacon.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+        } else if (rtt < 140) {
+          if (networkHealth) networkHealth.innerText = "Normal / Terhubung";
+          if (networkHealth) networkHealth.className = "text-cyan-500 font-semibold";
+          if (pingDot) pingDot.className = "relative inline-flex rounded-full h-2 w-2 bg-cyan-500";
+          if (pingBeacon) pingBeacon.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75";
+        } else {
+          if (networkHealth) networkHealth.innerText = "Latensi Tinggi";
+          if (networkHealth) networkHealth.className = "text-amber-500 font-semibold";
+          if (pingDot) pingDot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+          if (pingBeacon) pingBeacon.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
+        }
+
+        if (statusBadge) {
+          statusBadge.innerText = "ONLINE";
+          statusBadge.className = "text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30";
+        }
+      };
+
+      // Tembak request ringan ke Google Anycast Edge (DNS/CDN) dengan timestamp cache-busting
+      pingTest.src = `https://www.google.com/favicon.ico?_rtt=${Date.now()}`;
+    }
+
+    // Eksekusi langsung & interval 3.5 detik
+    checkRealPing();
+    setInterval(checkRealPing, 3500);
+  </script>
+</body>
+</html>
