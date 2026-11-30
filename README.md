@@ -25,3 +25,25 @@ A clean, lightweight, and responsive personal portfolio website showcasing my ba
 YogiMSantoso.github.io/
 ├── index.html     # Main portfolio page (HTML5, Tailwind CSS, JS & interactive terminal)
 └── README.md      # Repository documentation
+
+## 💻 Local Preview
+
+1. Clone this repository:
+   ```bash
+   git clone [https://github.com/YogiMSantoso/YogiMSantoso.github.io.git](https://github.com/YogiMSantoso/YogiMSantoso.github.io.git)
+   cd YogiMSantoso.github.io
+   ```
+2. Open **`index.html`** directly in any modern web browser (Chrome, Firefox, Edge, or Brave).
+
+---
+
+## 🚀 Deployment
+
+This site is automatically deployed via **GitHub Pages** from the `main` branch (`/root`). Any commit pushed to `main` updates the live site at `https://yogimsantoso.github.io/`.
+
+---
+
+## 📫 Connect With Me
+
+- **Portfolio:** [yogimsantoso.github.io](https://yogimsantoso.github.io/)
+- **GitHub:** [@YogiMSantoso](https://github.com/YogiMSantoso)
